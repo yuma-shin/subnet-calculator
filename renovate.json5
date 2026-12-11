@@ -3,7 +3,7 @@
   // npm 12 fails on bundled registry tarballs during --package-lock-only.
   // Remove this workaround once https://github.com/npm/cli/issues/9800 is fixed.
   constraints: {
-    npm: "^12.2.3",
+    npm: "^11.21.3",
   },
   dependencyDashboard: false,
   labels: ["dependencies"],
@@ -11,6 +11,12 @@
   minimumReleaseAgeBehaviour: "timestamp-optional",
   groupName: "all dependencies",
   packageRules: [
+    {
+      // Keep the npm constraint above from being bumped back to npm 12 by Renovate.
+      matchFileNames: ["renovate.json5"],
+      matchPackageNames: ["npm"],
+      enabled: false,
+    },
     {
       // eslint-config-next still includes plugins whose peers require ESLint <10.
       matchManagers: ["npm"],
